@@ -30,8 +30,6 @@ export default function TopBar({
   return (
     <TopBarContainer>
       <p>Connection: {connectionStatus}</p>
-      <p>Current room: {currentRoom}</p>
-      <p>Username: {username}</p>
       <button onClick={handleClick}>logout</button>
     </TopBarContainer>
   );
