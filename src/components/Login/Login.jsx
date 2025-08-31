@@ -1,12 +1,18 @@
+import { RoomInput } from "./Login.styled";
 import { LoginButton, LoginWrapper, UsernameInput } from "./Login.styled";
 
 export default function Login({
   handleLogin,
   usernameInput,
   setUsernameInput,
+  currentRoom,
+  setCurrentRoom,
 }) {
-  function handleInputChange(event) {
+  function handleUsernameInputChange(event) {
     setUsernameInput(event.target.value);
+  }
+  function handleRoomInputChange(event) {
+    setCurrentRoom(event.target.value);
   }
 
   return (
@@ -14,8 +20,15 @@ export default function Login({
       Wpisz nick:
       <UsernameInput
         type="text"
-        onChange={handleInputChange}
+        placeholder="Your name"
+        onChange={handleUsernameInputChange}
         value={usernameInput}
+      />
+      <RoomInput
+        type="text"
+        placeholder="Room name"
+        onChange={handleRoomInputChange}
+        value={currentRoom}
       />
       <LoginButton
         type="submit"

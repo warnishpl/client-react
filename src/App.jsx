@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { useWebSocketHook } from "./hooks/useWebSocketHook.jsx";
 import Login from "./components/Login/Login.jsx";
 import { trimString } from "./utils/helpers/trimString.js";
+import TopBar from "./components/TopBar/TopBar.jsx";
 
 export default function App() {
   const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
@@ -28,8 +29,9 @@ export default function App() {
 
     if (msgType === "error" && payload.text === "Missing username.") {
       setError(payload.text);
-    } else if (msgType === "ack" && payload.ack) {
+    } else if (msgType === "loginAck" && payload.ack) {
       setUsername(payload.user);
+      setCurrentRoom(payload.room);
       setError(null);
     }
   }, [lastJsonMessage]);
@@ -50,12 +52,19 @@ export default function App() {
             handleLogin={handleLogin}
             usernameInput={usernameInput}
             setUsernameInput={setUsernameInput}
+            currentRoom={currentRoom}
+            setCurrentRoom={setCurrentRoom}
           />
           {error}
         </>
       ) : (
         <>
-          {/* <TopBar  /> */}
+          <TopBar
+            setUsername={setUsername}
+            username={username}
+            currentRoom={currentRoom}
+            setCurrentRoom={setCurrentRoom}
+          />
           <ContentWrapper>
             <LeftSideWrapper>
               {/* <UsersList /> */}

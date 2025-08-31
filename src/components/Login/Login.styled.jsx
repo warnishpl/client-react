@@ -24,3 +24,9 @@ export const LoginButton = styled.button`
   cursor: pointer;
   color: var(--text);
 `;
+export const RoomInput = styled.input`
+  padding: 10px;
+  border-radius: var(--borderRadius);
+  border: none;
+  color: var(--text);
+`;
