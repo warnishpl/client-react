@@ -12,6 +12,7 @@ import { trimString } from "./utils/helpers/trimString.js";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
+import CanvasArea from "./components/CanvasArea/CanvasArea.jsx";
 
 export default function App() {
   const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
@@ -113,7 +114,7 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              {/* <CanvasArea /> */}
+              <CanvasArea />
               {/* <MessagesArea /> */}
             </RightSideWrapper>
           </ContentWrapper>
