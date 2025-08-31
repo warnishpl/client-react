@@ -11,6 +11,7 @@ import Login from "./components/Login/Login.jsx";
 import { trimString } from "./utils/helpers/trimString.js";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
+import RoomsList from "./components/RoomsList/RoomsList.jsx";
 
 export default function App() {
   const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
@@ -21,6 +22,7 @@ export default function App() {
   const [history, setHistory] = useState([]);
   const [error, setError] = useState(null);
   const [currentRoom, setCurrentRoom] = useState("");
+  const [roomsList, setRoomsList] = useState([]);
 
   useEffect(() => {
     if (!lastJsonMessage) return;
@@ -43,6 +45,9 @@ export default function App() {
       case "usersList":
         setUsers(payload.users);
         break;
+      case "roomsList":
+        setRoomsList(payload.rooms); // <- zakładamy, że serwer wysyła tablicę obiektów { name, id, usersCount }
+        break;
       default:
         break;
     }
@@ -54,6 +59,26 @@ export default function App() {
       type: "joinRoom",
       payload: { user: cleanName, room: currentRoom },
     });
+  }
+
+  function handleRoomChange(newRoom) {
+    if (newRoom === currentRoom) return;
+    const prevRoom = currentRoom;
+
+    setCurrentRoom(newRoom);
+
+    // jeśli użytkownik jest zalogowany — poinformuj serwer o opuszczeniu starego i dołączeniu nowego pokoju
+    if (username) {
+      sendJsonMessage({
+        type: "disconnect",
+        payload: { name: username, room: prevRoom },
+      });
+
+      sendJsonMessage({
+        type: "join",
+        payload: { name: username, room: newRoom },
+      });
+    }
   }
 
   return (
@@ -80,7 +105,12 @@ export default function App() {
           <ContentWrapper>
             <LeftSideWrapper>
               <UsersList users={users} />
-              {/* <RoomsList /> */}
+              <RoomsList
+                currentRoom={currentRoom}
+                setCurrentRoom={handleRoomChange}
+                username={username}
+                rooms={roomsList}
+              />
             </LeftSideWrapper>
             <RightSideWrapper>
               {/* <CanvasArea /> */}
