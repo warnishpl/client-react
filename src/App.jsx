@@ -59,13 +59,15 @@ export default function App() {
             type: "user-message",
           },
         ]);
-        console.log(history);
         break;
       case "system":
         setHistory((prevHistory) => [
           ...prevHistory,
           { ...payload, type: "system-message" },
         ]);
+        break;
+      case "clearHistory":
+        setHistory([]);
         break;
       default:
         break;
