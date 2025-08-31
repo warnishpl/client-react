@@ -13,6 +13,7 @@ import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
 import CanvasArea from "./components/CanvasArea/CanvasArea.jsx";
+import MessagesArea from "./components/MessagesArea/MessagesArea.jsx";
 
 export default function App() {
   const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
@@ -47,7 +48,24 @@ export default function App() {
         setUsers(payload.users);
         break;
       case "roomsList":
-        setRoomsList(payload.rooms); // <- zakładamy, że serwer wysyła tablicę obiektów { name, id, usersCount }
+        setRoomsList(payload.rooms);
+        break;
+      case "message":
+        setHistory((prevHistory) => [
+          ...prevHistory,
+          {
+            ...payload,
+            isOwn: payload.user === username,
+            type: "user-message",
+          },
+        ]);
+        console.log(history);
+        break;
+      case "system":
+        setHistory((prevHistory) => [
+          ...prevHistory,
+          { ...payload, type: "system-message" },
+        ]);
         break;
       default:
         break;
@@ -115,7 +133,7 @@ export default function App() {
             </LeftSideWrapper>
             <RightSideWrapper>
               <CanvasArea />
-              {/* <MessagesArea /> */}
+              <MessagesArea history={history} />
             </RightSideWrapper>
           </ContentWrapper>
         </>
