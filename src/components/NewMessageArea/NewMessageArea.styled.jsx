@@ -17,4 +17,11 @@ export const NewMessageInput = styled.input`
   border: none;
   color: var(--text);
 `;
-export const SendButton = styled.button``;
+export const SendButton = styled.button`
+  padding: 10px 40px;
+  border-radius: var(--borderRadius);
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  margin-left: 10px;
+`;
