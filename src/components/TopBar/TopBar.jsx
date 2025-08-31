@@ -1,5 +1,5 @@
 import { ReadyState } from "react-use-websocket";
-import { TopBarContainer } from "./TopBar.styled";
+import { LogoutButton, TopBarContainer } from "./TopBar.styled";
 import { useWebSocketHook } from "../../hooks/useWebSocketHook";
 
 export default function TopBar({
@@ -30,7 +30,7 @@ export default function TopBar({
   return (
     <TopBarContainer>
       <p>Connection: {connectionStatus}</p>
-      <button onClick={handleClick}>logout</button>
+      <LogoutButton onClick={handleClick}>Logout</LogoutButton>
     </TopBarContainer>
   );
 }

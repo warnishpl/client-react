@@ -12,3 +12,11 @@ export const TopBarContainer = styled.div`
   align-items: center;
   padding: 10px;
 `;
+export const LogoutButton = styled.button`
+  padding: 5px 20px;
+  border-radius: var(--borderRadius);
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  margin-left: 10px;
+`;
