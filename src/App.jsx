@@ -89,13 +89,13 @@ export default function App() {
     // jeśli użytkownik jest zalogowany — poinformuj serwer o opuszczeniu starego i dołączeniu nowego pokoju
     if (username) {
       sendJsonMessage({
-        type: "disconnect",
-        payload: { name: username, room: prevRoom },
+        type: "leaveRoom",
+        payload: { room: prevRoom },
       });
 
       sendJsonMessage({
-        type: "join",
-        payload: { name: username, room: newRoom },
+        type: "joinRoom",
+        payload: { user: username, room: newRoom },
       });
     }
   }
