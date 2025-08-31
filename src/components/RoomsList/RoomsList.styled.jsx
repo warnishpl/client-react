@@ -37,6 +37,8 @@ export const RoomsListContent = styled.div`
 `;
 export const RoomContainer = styled.div`
   padding: 10px;
+  cursor: pointer;
+  font-weight: ${({ $isActive }) => ($isActive ? "bold" : "normal")};
   background-color: ${({ $isOdd, $isActive }) =>
     $isActive ? "var(--accent)" : $isOdd ? "var(--bg2)" : "var(--bg3)"};
 `;

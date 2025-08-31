@@ -31,7 +31,7 @@ export const RightSideWrapper = styled.div`
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   width: 100%;
   gap: 10px;
+  min-height: 0;
 `;

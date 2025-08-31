@@ -1,7 +1,10 @@
 import Message from "../Message/Message";
 import NewMessageArea from "../NewMessageArea/NewMessageArea";
 import SystemMessage from "../SystemMessage/SystemMessage";
-import { MessagesList, MessagesWrapper } from "./MessagesArea.styled";
+import {
+  MessagesList,
+  MessagesWrapper,
+} from "./MessagesArea.styled";
 
 export default function MessagesArea({ history }) {
   return (
@@ -26,6 +29,7 @@ export default function MessagesArea({ history }) {
           }
         })}
       </MessagesList>
+
       <NewMessageArea />
     </MessagesWrapper>
   );

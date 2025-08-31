@@ -2,28 +2,26 @@
 import styled from "styled-components";
 
 export const MessagesWrapper = styled.div`
-  height: 100%;
-  width: 100%;
-  max-height: 30%;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  min-height: 0;
 `;
+
 export const MessagesList = styled.div`
-  height: 100%;
+  background-color: var(--bg);
   display: flex;
   flex-direction: column;
-  overflow-y: scroll;
-  background-color: var(--bg2);
-  margin-bottom: 10px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
   border-radius: var(--borderRadius);
   &::-webkit-scrollbar {
     width: 10px;
-    background-color: var(--bg2);
     border-radius: var(--borderRadius);
   }
   &::-webkit-scrollbar-thumb {
-    background-color: var(--bg3);
+    background-color: var(--bg2);
     border-radius: var(--borderRadius);
   }
 `;

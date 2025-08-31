@@ -6,7 +6,7 @@
   --text2: #444;
   --own-message: #b4f8c8;
   --foreign-message: #a0e7e5;
-  --accent: #00b4d8;
+  --accent: #b4f8c8;
   --borderRadius: 5px;
   --maxw: 1100px;
 }
@@ -23,8 +23,12 @@ body {
   padding: 0;
   height: 100vh;
   width: 100vw;
+  background-color: var(--bg);
+}
+#root {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--bg);
+  height: 100%;
+  width: 100%;
 }

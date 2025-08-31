@@ -5,7 +5,9 @@ export const NewMessageAreaContainer = styled.div`
   display: flex;
   flex-direction: block;
   justify-content: space-between;
-  gap: 10px;
+  padding-top: 5px;
+  margin-top: 5px;
+  border-top: 1px solid var(--bg2);
 `;
 export const NewMessageInput = styled.input`
   padding: 10px;
@@ -15,10 +17,4 @@ export const NewMessageInput = styled.input`
   border: none;
   color: var(--text);
 `;
-export const SendButton = styled.button`
-  padding: "10px 40px"};
-  border-radius: var(--borderRadius);
-  border: none;
-  cursor: pointer;
-  color: var(--text);
-`;
+export const SendButton = styled.button``;
