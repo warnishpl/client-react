@@ -5,7 +5,7 @@ import {
   UserContainer,
 } from "./UsersList.styled";
 
-export default function UsersList({ users }) {
+export default function UsersList({ users, username }) {
   return (
     <UsersListWrapper>
       <UsersHeader>Players: {users.length}</UsersHeader>
@@ -13,6 +13,7 @@ export default function UsersList({ users }) {
         {users.map((user, index) => {
           return (
             <UserContainer
+              $isActive={user.name === username}
               key={user.id}
               $isOdd={index % 2 === 0}
             >{`${user.name} (${user.id})`}</UserContainer>

@@ -35,6 +35,7 @@ export const UsersListContent = styled.div`
   }
 `;
 export const UserContainer = styled.div`
+  font-weight: ${({ $isActive }) => ($isActive ? "bold" : "normal")};
   background-color: ${(props) => (props.$isOdd ? "var(--bg2)" : "var(--bg3)")};
   padding: 10px;
 `;

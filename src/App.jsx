@@ -123,7 +123,7 @@ export default function App() {
           />
           <ContentWrapper>
             <LeftSideWrapper>
-              <UsersList users={users} />
+              <UsersList users={users} username={username} />
               <RoomsList
                 currentRoom={currentRoom}
                 setCurrentRoom={handleRoomChange}

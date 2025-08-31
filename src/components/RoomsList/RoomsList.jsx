@@ -8,7 +8,7 @@ import {
 export default function RoomsList({ rooms, currentRoom, setCurrentRoom }) {
   return (
     <RoomsListWrapper>
-      <RoomsHeader>Pokoje:</RoomsHeader>
+      <RoomsHeader>Rooms:</RoomsHeader>
       <RoomsListContent>
         {rooms.map((room, index) => (
           <RoomContainer
