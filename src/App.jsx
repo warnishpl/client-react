@@ -10,6 +10,7 @@ import { useWebSocketHook } from "./hooks/useWebSocketHook.jsx";
 import Login from "./components/Login/Login.jsx";
 import { trimString } from "./utils/helpers/trimString.js";
 import TopBar from "./components/TopBar/TopBar.jsx";
+import UsersList from "./components/UsersList/UsersList.jsx";
 
 export default function App() {
   const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
@@ -27,12 +28,23 @@ export default function App() {
     const msgType = lastJsonMessage.type;
     const payload = lastJsonMessage.payload;
 
-    if (msgType === "error" && payload.text === "Missing username.") {
-      setError(payload.text);
-    } else if (msgType === "loginAck" && payload.ack) {
-      setUsername(payload.user);
-      setCurrentRoom(payload.room);
-      setError(null);
+    switch (msgType) {
+      case "error":
+        if (payload.text === "Missing username.") {
+          setError(payload.text);
+        }
+        break;
+      case "loginAck":
+        if (!payload.ack) return;
+        setUsername(payload.user);
+        setCurrentRoom(payload.room);
+        setError(null);
+        break;
+      case "usersList":
+        setUsers(payload.users);
+        break;
+      default:
+        break;
     }
   }, [lastJsonMessage]);
 
@@ -67,7 +79,7 @@ export default function App() {
           />
           <ContentWrapper>
             <LeftSideWrapper>
-              {/* <UsersList /> */}
+              <UsersList users={users} />
               {/* <RoomsList /> */}
             </LeftSideWrapper>
             <RightSideWrapper>
