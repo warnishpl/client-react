@@ -18,6 +18,7 @@ export default function App() {
   const { lastJsonMessage } = useWebSocketHook();
 
   const [username, setUsername] = useState("");
+  const [userId, setUserId] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
   const [users, setUsers] = useState([]);
   const [history, setHistory] = useState([]);
@@ -40,6 +41,7 @@ export default function App() {
       case "loginAck":
         if (!payload.ack) return;
         setUsername(payload.user);
+        setUserId(payload.id);
         setCurrentRoom(payload.room);
         setError(null);
         break;
@@ -54,7 +56,7 @@ export default function App() {
           ...prevHistory,
           {
             ...payload,
-            isOwn: payload.user === username,
+            isOwn: payload.id === userId,
             type: "user-message",
           },
         ]);
@@ -71,7 +73,7 @@ export default function App() {
       default:
         break;
     }
-  }, [lastJsonMessage]);
+  }, [lastJsonMessage, userId]);
 
   return (
     <MainWrapper>
