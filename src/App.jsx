@@ -8,7 +8,6 @@ import {
 import { useEffect, useState } from "react";
 import { useWebSocketHook } from "./hooks/useWebSocketHook.jsx";
 import Login from "./components/Login/Login.jsx";
-import { trimString } from "./utils/helpers/trimString.js";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
@@ -16,7 +15,7 @@ import CanvasArea from "./components/CanvasArea/CanvasArea.jsx";
 import MessagesArea from "./components/MessagesArea/MessagesArea.jsx";
 
 export default function App() {
-  const { sendJsonMessage, lastJsonMessage } = useWebSocketHook();
+  const { lastJsonMessage } = useWebSocketHook();
 
   const [username, setUsername] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
@@ -74,40 +73,11 @@ export default function App() {
     }
   }, [lastJsonMessage]);
 
-  function handleLogin() {
-    const cleanName = trimString(usernameInput);
-    sendJsonMessage({
-      type: "joinRoom",
-      payload: { user: cleanName, room: currentRoom },
-    });
-  }
-
-  function handleRoomChange(newRoom) {
-    if (newRoom === currentRoom) return;
-    const prevRoom = currentRoom;
-
-    setCurrentRoom(newRoom);
-
-    // jeśli użytkownik jest zalogowany — poinformuj serwer o opuszczeniu starego i dołączeniu nowego pokoju
-    if (username) {
-      sendJsonMessage({
-        type: "leaveRoom",
-        payload: { room: prevRoom },
-      });
-
-      sendJsonMessage({
-        type: "joinRoom",
-        payload: { user: username, room: newRoom },
-      });
-    }
-  }
-
   return (
     <MainWrapper>
       {!username ? (
         <>
           <Login
-            handleLogin={handleLogin}
             usernameInput={usernameInput}
             setUsernameInput={setUsernameInput}
             currentRoom={currentRoom}
@@ -128,7 +98,7 @@ export default function App() {
               <UsersList users={users} username={username} />
               <RoomsList
                 currentRoom={currentRoom}
-                setCurrentRoom={handleRoomChange}
+                setCurrentRoom={setCurrentRoom}
                 username={username}
                 rooms={roomsList}
               />

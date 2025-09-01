@@ -1,3 +1,4 @@
+import { useWebSocketHook } from "../../hooks/useWebSocketHook";
 import {
   RoomContainer,
   RoomsHeader,
@@ -5,7 +6,30 @@ import {
   RoomsListWrapper,
 } from "./RoomsList.styled";
 
-export default function RoomsList({ rooms, currentRoom, setCurrentRoom }) {
+export default function RoomsList({
+  rooms,
+  currentRoom,
+  setCurrentRoom,
+  username,
+}) {
+  const { sendJsonMessage } = useWebSocketHook();
+
+  function handleRoomChange(newRoom) {
+    if (newRoom === currentRoom) return;
+    const prevRoom = currentRoom;
+
+    setCurrentRoom(newRoom);
+
+    sendJsonMessage({
+      type: "leaveRoom",
+      payload: { room: prevRoom },
+    });
+
+    sendJsonMessage({
+      type: "joinRoom",
+      payload: { user: username, room: newRoom },
+    });
+  }
   return (
     <RoomsListWrapper>
       <RoomsHeader>Rooms:</RoomsHeader>
@@ -15,7 +39,7 @@ export default function RoomsList({ rooms, currentRoom, setCurrentRoom }) {
             key={room.id}
             $isActive={room.id === currentRoom}
             $isOdd={index % 2 === 0}
-            onClick={() => setCurrentRoom(room.id)}
+            onClick={() => handleRoomChange(room.id)}
           >
             {room.name} ({room.usersCount})
           </RoomContainer>

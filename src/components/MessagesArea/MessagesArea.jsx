@@ -33,6 +33,7 @@ export default function MessagesArea({ history }) {
             default:
               break;
           }
+          return null;
         })}
         <div ref={messagesEndRef}></div>
       </MessagesList>
