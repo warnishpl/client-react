@@ -1,12 +1,18 @@
 import Message from "../Message/Message";
 import NewMessageArea from "../NewMessageArea/NewMessageArea";
 import SystemMessage from "../SystemMessage/SystemMessage";
-import {
-  MessagesList,
-  MessagesWrapper,
-} from "./MessagesArea.styled";
+import { MessagesList, MessagesWrapper } from "./MessagesArea.styled";
+import { useEffect, useRef } from "react";
 
 export default function MessagesArea({ history }) {
+  const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [history]);
+
   return (
     <MessagesWrapper>
       <MessagesList>
@@ -28,6 +34,7 @@ export default function MessagesArea({ history }) {
               break;
           }
         })}
+        <div ref={messagesEndRef}></div>
       </MessagesList>
 
       <NewMessageArea />

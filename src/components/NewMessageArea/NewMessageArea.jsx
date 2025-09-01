@@ -5,17 +5,10 @@ import {
   SendButton,
 } from "./NewMessageArea.styled";
 import { useWebSocketHook } from "./../../hooks/useWebSocketHook.jsx";
+import { useRef } from "react";
 
 export default function NewMessageArea() {
   const { sendJsonMessage } = useWebSocketHook();
-
-  function handleSendMessage() {
-    sendJsonMessage({
-      type: "message",
-      payload: { text: newMessage },
-    });
-    setNewMessage("");
-  }
 
   const [newMessage, setNewMessage] = useState("");
 
@@ -23,11 +16,33 @@ export default function NewMessageArea() {
     setNewMessage(event.target.value);
   }
 
+  const inputRef = useRef(null);
+
+  function handleSendMessage() {
+    const value = inputRef.current.value.trim();
+    if (!value) return;
+
+    sendJsonMessage({
+      type: "message",
+      payload: { text: newMessage },
+    });
+    setNewMessage("");
+    inputRef.current.focus();
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === "Enter") {
+      handleSendMessage();
+    }
+  }
+
   return (
     <NewMessageAreaContainer>
       <NewMessageInput
         value={newMessage}
         onChange={handleInputChange}
+        onKeyDown={handleKeyDown}
+        ref={inputRef}
       ></NewMessageInput>
       <SendButton onClick={handleSendMessage}>Send</SendButton>
     </NewMessageAreaContainer>
