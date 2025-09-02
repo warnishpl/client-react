@@ -8,6 +8,7 @@ export default function CanvasArea({
   height = 600,
   currentRoom,
   drawEvents,
+  setDrawEvents,
 }) {
   const canvasRef = useRef(null);
   const serverLastPos = useRef(null);
@@ -26,24 +27,31 @@ export default function CanvasArea({
     if (!drawEvents.length) return;
     const lastEvent = drawEvents[drawEvents.length - 1];
 
-    const ctx = canvasRef.current.getContext("2d");
-    const { x, y } = denormalizePos(lastEvent.pos.x, lastEvent.pos.y);
-
-    ctx.strokeStyle = lastEvent.color;
-    ctx.lineWidth = lastEvent.lineWidth;
-    ctx.lineCap = "round";
-
-    if (lastEvent.action === "start") {
-      serverLastPos.current = { x, y };
-    } else if (lastEvent.action === "draw" && serverLastPos.current) {
-      ctx.beginPath();
-      ctx.moveTo(serverLastPos.current.x, serverLastPos.current.y);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-      ctx.closePath();
-      serverLastPos.current = { x, y };
-    } else if (lastEvent.action === "end") {
+    if (lastEvent.action === "clear") {
+      clearCanvas();
       serverLastPos.current = null;
+      setDrawEvents([]);
+      return;
+    } else {
+      const ctx = canvasRef.current.getContext("2d");
+      const { x, y } = denormalizePos(lastEvent.pos.x, lastEvent.pos.y);
+
+      ctx.strokeStyle = lastEvent.color;
+      ctx.lineWidth = lastEvent.lineWidth;
+      ctx.lineCap = "round";
+
+      if (lastEvent.action === "start") {
+        serverLastPos.current = { x, y };
+      } else if (lastEvent.action === "draw" && serverLastPos.current) {
+        ctx.beginPath();
+        ctx.moveTo(serverLastPos.current.x, serverLastPos.current.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.closePath();
+        serverLastPos.current = { x, y };
+      } else if (lastEvent.action === "end") {
+        serverLastPos.current = null;
+      }
     }
   }, [drawEvents, currentRoom]);
 
@@ -164,7 +172,13 @@ export default function CanvasArea({
         setLineWidth={setLineWidth}
         colors={colors}
         lineWidths={lineWidths}
-        clearCanvas={clearCanvas}
+        clearCanvas={() => {
+          sendJsonMessage({
+            type: "draw",
+            payload: { room: currentRoom, action: "clear" },
+          });
+          clearCanvas();
+        }}
       />
     </CanvasAreaContainer>
   );

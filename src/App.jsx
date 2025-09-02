@@ -63,7 +63,7 @@ export default function App() {
         ]);
         break;
       case "draw":
-        setDrawEvents((prev) => [...prev, payload]);
+          setDrawEvents((prev) => [...prev, payload]);
         break;
       case "system":
         setHistory((prevHistory) => [
@@ -110,7 +110,11 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              <CanvasArea currentRoom={currentRoom} drawEvents={drawEvents} />
+              <CanvasArea
+                currentRoom={currentRoom}
+                drawEvents={drawEvents}
+                setDrawEvents={setDrawEvents}
+              />
               <MessagesArea history={history} />
             </RightSideWrapper>
           </ContentWrapper>
