@@ -25,6 +25,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [currentRoom, setCurrentRoom] = useState("");
   const [roomsList, setRoomsList] = useState([]);
+  const [drawEvents, setDrawEvents] = useState([]);
 
   useEffect(() => {
     if (!lastJsonMessage) return;
@@ -60,6 +61,9 @@ export default function App() {
             type: "user-message",
           },
         ]);
+        break;
+      case "draw":
+        setDrawEvents((prev) => [...prev, payload]);
         break;
       case "system":
         setHistory((prevHistory) => [
@@ -106,7 +110,7 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              <CanvasArea />
+              <CanvasArea currentRoom={currentRoom} drawEvents={drawEvents} />
               <MessagesArea history={history} />
             </RightSideWrapper>
           </ContentWrapper>
