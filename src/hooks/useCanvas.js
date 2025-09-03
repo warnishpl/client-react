@@ -49,6 +49,14 @@ export function useCanvas({ sendJsonMessage, lastJsonMessage }, currentRoom) {
     }
   }, [lastJsonMessage]);
 
+  // czyszczenie canvasa przy zmianie pokoju
+  useEffect(() => {
+    if (!canvasRef.current) return;
+    const ctx = canvasRef.current.getContext("2d");
+    clearCanvas(ctx, canvasRef.current.width, canvasRef.current.height);
+    serverLastPos.current = null;
+  }, [currentRoom]);
+
   function handleMouseDown(e) {
     const { x, y } = getCursorPos(canvasRef, e);
     setLastPos({ x, y });
