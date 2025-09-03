@@ -18,6 +18,6 @@ export default function LobbyProvider({ children }) {
   const lobby = useLobby(ws);
 
   return (
-    <LobbyContext.Provider value={lobby}>{children}</LobbyContext.Provider>
+    <LobbyContext.Provider value={{ws, lobby}}>{children}</LobbyContext.Provider>
   );
 }

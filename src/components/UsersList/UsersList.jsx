@@ -1,4 +1,5 @@
 import { useLobbyContext } from "../../context/LobbyContext.jsx";
+
 import {
   UsersHeader,
   UsersListWrapper,
@@ -7,8 +8,10 @@ import {
 } from "./UsersList.styled.js";
 
 export default function UsersList() {
-  const { users, username } = useLobbyContext();
-  
+  const {
+    lobby: { users, username },
+  } = useLobbyContext();
+
   return (
     <UsersListWrapper>
       <UsersHeader>Players: {users.length}</UsersHeader>

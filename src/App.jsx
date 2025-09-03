@@ -7,7 +7,9 @@ import LoggedLayout from "./layouts/LoggedLayout/LoggedLayout.jsx";
 import { MainWrapper } from "./App.styled.js";
 
 export function AppContent() {
-  const { username, error } = useLobbyContext();
+  const {
+    lobby: { username, error },
+  } = useLobbyContext();
 
   return (
     <MainWrapper>

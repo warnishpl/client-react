@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 
-import { useSocket } from "../../hooks/useSocket.js";
 import { useChat } from "../../hooks/useChat.js";
 
 import Message from "./Message/Message.jsx";
@@ -12,8 +11,10 @@ import { useLobbyContext } from "../../context/LobbyContext.jsx";
 
 export default function ChatLayout() {
   const messagesEndRef = useRef(null);
-  const ws = useSocket();
-  const { currentRoom, userId } = useLobbyContext();
+  const {
+    lobby: { currentRoom, userId },
+    ws,
+  } = useLobbyContext();
   const { history, sendChatMessage } = useChat(ws, userId, currentRoom);
 
   useEffect(() => {

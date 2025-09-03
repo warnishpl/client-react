@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-import { useSocket } from "../../hooks/useSocket.js";
-
 import { trimString } from "../../utils/helpers/trimString.js";
 
 import {
@@ -10,12 +8,13 @@ import {
   UsernameInput,
   RoomInput,
 } from "./UnloggedLayout.styled.js";
-import { useLobby } from "../../hooks/useLobby.js";
+import { useLobbyContext } from "../../context/LobbyContext.jsx";
 
 export default function UnloggedLayout() {
-  const ws = useSocket();
-  const { sendJsonMessage } = ws;
-  const { currentRoom, setCurrentRoom } = useLobby(ws);
+  const {
+    lobby: { currentRoom, setCurrentRoom },
+    ws: { sendJsonMessage },
+  } = useLobbyContext();
 
   const [usernameInput, setUsernameInput] = useState("");
 
