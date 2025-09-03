@@ -1,5 +1,5 @@
 import { useState } from "react";
-import useWebSocket from "react-use-websocket";
+import useWebSocket, { ReadyState } from "react-use-websocket";
 
 export function useSocket(initialUrl = "ws://localhost:8080") {
   const [socketUrl, setSocketUrl] = useState(initialUrl);
@@ -16,5 +16,6 @@ export function useSocket(initialUrl = "ws://localhost:8080") {
     readyState,
     getWebSocket,
     setSocketUrl,
+    ReadyState,
   };
 }

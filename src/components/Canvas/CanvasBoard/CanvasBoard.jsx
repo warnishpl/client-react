@@ -1,4 +1,4 @@
-import { StyledCanvas } from "./CanvasBoard.styled";
+import { StyledCanvas } from "./CanvasBoard.styled.js";
 
 export default function CanvasBoard({
   ref,

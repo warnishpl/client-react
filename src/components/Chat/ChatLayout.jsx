@@ -1,10 +1,13 @@
-import Message from "./Message/Message";
-import NewMessageArea from "./NewMessageArea/NewMessageArea";
-import SystemMessage from "./SystemMessage/SystemMessage";
-import { MessagesList, ChatWrapper } from "./ChatLayout.styled";
 import { useEffect, useRef } from "react";
-import { useSocket } from "../../hooks/useSocket";
-import { useChat } from "../../hooks/useChat";
+
+import { useSocket } from "../../hooks/useSocket.js";
+import { useChat } from "../../hooks/useChat.js";
+
+import Message from "./Message/Message.jsx";
+import NewMessageArea from "./NewMessageArea/NewMessageArea.jsx";
+import SystemMessage from "./SystemMessage/SystemMessage.jsx";
+
+import { MessagesList, ChatWrapper } from "./ChatLayout.styled.js";
 
 export default function ChatLayout({ userId, currentRoom }) {
   const messagesEndRef = useRef(null);

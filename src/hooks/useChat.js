@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { sendOwnMessage, isChatMessage } from "../api/chatApi";
+
+import { sendOwnMessage, isChatMessage } from "../api/chatApi.js";
 
 export function useChat(
   { sendJsonMessage, lastJsonMessage },

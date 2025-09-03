@@ -3,7 +3,7 @@ import {
   UsersListWrapper,
   UsersListContent,
   UserContainer,
-} from "./UsersList.styled";
+} from "./UsersList.styled.js";
 
 export default function UsersList({ users, username }) {
   return (

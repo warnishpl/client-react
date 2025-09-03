@@ -1,6 +1,8 @@
 import { ReadyState } from "react-use-websocket";
-import { LogoutButton, TopBarContainer } from "./TopBar.styled";
-import { useSocket } from "../../hooks/useSocket";
+
+import { useSocket } from "../../hooks/useSocket.js";
+
+import { LogoutButton, TopBarContainer } from "./TopBar.styled.js";
 
 export default function TopBar({
   setUsername,

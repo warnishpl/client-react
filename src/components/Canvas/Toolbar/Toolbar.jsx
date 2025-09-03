@@ -4,7 +4,7 @@ import {
   LineWidthButton,
   Wrapper,
   ClearCanvasButton,
-} from "./Toolbar.styled";
+} from "./Toolbar.styled.js";
 
 export default function Toolbar({
   color,

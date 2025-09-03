@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { sendStroke, isDrawMessage, sendClear } from "../api/canvasApi";
+
+import { sendStroke, isDrawMessage, sendClear } from "../api/canvasApi.js";
+
 import {
   getCursorPos,
   normalizePos,

@@ -1,18 +1,21 @@
 "use client";
-import {
-  ContentWrapper,
-  LeftSideWrapper,
-  MainWrapper,
-  RightSideWrapper,
-} from "./App.styled.jsx";
 import { useEffect, useState } from "react";
-import { useSocket } from "./hooks/useSocket.jsx";
+
+import { useSocket } from "./hooks/useSocket.js";
+
 import Login from "./components/Login/Login.jsx";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
 import ChatLayout from "./components/Chat/ChatLayout.jsx";
 import CanvasLayout from "./components/Canvas/CanvasLayout.jsx";
+
+import {
+  ContentWrapper,
+  LeftSideWrapper,
+  MainWrapper,
+  RightSideWrapper,
+} from "./App.styled.js";
 
 export default function App() {
   const { lastJsonMessage } = useSocket();

@@ -1,10 +1,11 @@
-import { useSocket } from "../../hooks/useSocket";
+import { useSocket } from "../../hooks/useSocket.js";
+
 import {
   RoomContainer,
   RoomsHeader,
   RoomsListContent,
   RoomsListWrapper,
-} from "./RoomsList.styled";
+} from "./RoomsList.styled.js";
 
 export default function RoomsList({
   rooms,

@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+
 import {
   NewMessageAreaContainer,
   NewMessageInput,
   SendButton,
-} from "./NewMessageArea.styled.jsx";
-import { useSocket } from "../../../hooks/useSocket.jsx";
-import { useRef } from "react";
+} from "./NewMessageArea.styled.js";
 
 export default function NewMessageArea({ sendChatMessage }) {
   const [newMessage, setNewMessage] = useState("");

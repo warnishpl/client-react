@@ -1,7 +1,13 @@
-import { RoomInput } from "./Login.styled";
-import { LoginButton, LoginWrapper, UsernameInput } from "./Login.styled";
-import { trimString } from "../../utils/helpers/trimString";
-import { useSocket } from "../../hooks/useSocket";
+import { useSocket } from "../../hooks/useSocket.js";
+
+import { trimString } from "../../utils/helpers/trimString.js";
+
+import {
+  LoginButton,
+  LoginWrapper,
+  UsernameInput,
+  RoomInput,
+} from "./Login.styled.js";
 
 export default function Login({
   usernameInput,

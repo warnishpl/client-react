@@ -1,8 +1,10 @@
-import { useCanvas } from "../../hooks/useCanvas";
-import { useSocket } from "../../hooks/useSocket";
-import CanvasBoard from "./CanvasBoard/CanvasBoard";
-import { CanvasAreaContainer } from "./CanvasLayout.styled";
-import Toolbar from "./Toolbar/Toolbar";
+import { useCanvas } from "../../hooks/useCanvas.js";
+import { useSocket } from "../../hooks/useSocket.js";
+
+import CanvasBoard from "./CanvasBoard/CanvasBoard.jsx";
+import Toolbar from "./Toolbar/Toolbar.jsx";
+
+import { CanvasAreaContainer } from "./CanvasLayout.styled.js";
 
 export default function CanvasLayout({ currentRoom }) {
   const ws = useSocket("ws://localhost:8080");

@@ -1,4 +1,4 @@
-import { MessageTimeContainer, MessageContainer } from "./Message.styled";
+import { MessageTimeContainer, MessageContainer } from "./Message.styled.js";
 
 export default function Message({ text, time, isOwn, user }) {
   return (
