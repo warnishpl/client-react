@@ -12,7 +12,7 @@ import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
 import ChatLayout from "./components/Chat/ChatLayout.jsx";
-import CanvasBoard from "./components/Canvas/CanvasBoard/CanvasBoard.jsx";
+import CanvasLayout from "./components/Canvas/CanvasLayout.jsx";
 
 export default function App() {
   const { lastJsonMessage } = useWebSocketHook();
@@ -86,7 +86,7 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              <CanvasBoard currentRoom={currentRoom} />
+              <CanvasLayout currentRoom={currentRoom} />
               <ChatLayout userId={userId} currentRoom={currentRoom} />
             </RightSideWrapper>
           </ContentWrapper>
