@@ -1,11 +1,19 @@
-import Message from "../Message/Message";
-import NewMessageArea from "../NewMessageArea/NewMessageArea";
-import SystemMessage from "../SystemMessage/SystemMessage";
-import { MessagesList, MessagesWrapper } from "./MessagesArea.styled";
+import Message from "./Message/Message";
+import NewMessageArea from "./NewMessageArea/NewMessageArea";
+import SystemMessage from "./SystemMessage/SystemMessage";
+import { MessagesList, ChatWrapper } from "./ChatLayout.styled";
 import { useEffect, useRef } from "react";
+import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useChat } from "../../hooks/useChat";
 
-export default function MessagesArea({ history }) {
+export default function ChatLayout({ userId, currentRoom }) {
   const messagesEndRef = useRef(null);
+  const ws = useWebSocketHook();
+  const { history, sendChatMessage } = useChat(
+    ws,
+    userId,
+    currentRoom
+  );
 
   useEffect(() => {
     if (messagesEndRef.current) {
@@ -14,7 +22,7 @@ export default function MessagesArea({ history }) {
   }, [history]);
 
   return (
-    <MessagesWrapper>
+    <ChatWrapper>
       <MessagesList>
         {history.map(({ time, text, user, isOwn, type }, index) => {
           switch (type) {
@@ -38,7 +46,7 @@ export default function MessagesArea({ history }) {
         <div ref={messagesEndRef}></div>
       </MessagesList>
 
-      <NewMessageArea />
-    </MessagesWrapper>
+      <NewMessageArea sendChatMessage={sendChatMessage} />
+    </ChatWrapper>
   );
 }

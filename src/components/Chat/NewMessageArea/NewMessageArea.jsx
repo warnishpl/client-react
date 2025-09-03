@@ -7,9 +7,7 @@ import {
 import { useWebSocketHook } from "../../../hooks/useWebSocketHook.jsx";
 import { useRef } from "react";
 
-export default function NewMessageArea() {
-  const { sendJsonMessage } = useWebSocketHook();
-
+export default function NewMessageArea({ sendChatMessage }) {
   const [newMessage, setNewMessage] = useState("");
 
   function handleInputChange(event) {
@@ -22,10 +20,7 @@ export default function NewMessageArea() {
     const value = inputRef.current.value.trim();
     if (!value) return;
 
-    sendJsonMessage({
-      type: "message",
-      payload: { text: newMessage },
-    });
+    sendChatMessage(newMessage);
     setNewMessage("");
     inputRef.current.focus();
   }

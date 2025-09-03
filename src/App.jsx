@@ -11,7 +11,7 @@ import Login from "./components/Login/Login.jsx";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
-import MessagesArea from "./components/Chat/MessagesArea/MessagesArea.jsx";
+import ChatLayout from "./components/Chat/ChatLayout.jsx";
 import CanvasBoard from "./components/Canvas/CanvasBoard/CanvasBoard.jsx";
 
 export default function App() {
@@ -21,7 +21,6 @@ export default function App() {
   const [userId, setUserId] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
   const [users, setUsers] = useState([]);
-  const [history, setHistory] = useState([]);
   const [error, setError] = useState(null);
   const [currentRoom, setCurrentRoom] = useState("");
   const [roomsList, setRoomsList] = useState([]);
@@ -50,25 +49,6 @@ export default function App() {
         break;
       case "roomsList":
         setRoomsList(payload.rooms);
-        break;
-      case "message":
-        setHistory((prevHistory) => [
-          ...prevHistory,
-          {
-            ...payload,
-            isOwn: payload.id === userId,
-            type: "user-message",
-          },
-        ]);
-        break;
-      case "system":
-        setHistory((prevHistory) => [
-          ...prevHistory,
-          { ...payload, type: "system-message" },
-        ]);
-        break;
-      case "clearHistory":
-        setHistory([]);
         break;
       default:
         break;
@@ -106,10 +86,8 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              <CanvasBoard
-                currentRoom={currentRoom}
-              />
-              <MessagesArea history={history} />
+              <CanvasBoard currentRoom={currentRoom} />
+              <ChatLayout userId={userId} currentRoom={currentRoom} />
             </RightSideWrapper>
           </ContentWrapper>
         </>

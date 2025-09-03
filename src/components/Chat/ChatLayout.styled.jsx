@@ -1,7 +1,7 @@
 "use client";
 import styled from "styled-components";
 
-export const MessagesWrapper = styled.div`
+export const ChatWrapper = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
