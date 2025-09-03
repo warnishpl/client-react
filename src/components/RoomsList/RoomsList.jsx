@@ -1,4 +1,4 @@
-import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useSocket } from "../../hooks/useSocket";
 import {
   RoomContainer,
   RoomsHeader,
@@ -12,7 +12,7 @@ export default function RoomsList({
   setCurrentRoom,
   username,
 }) {
-  const { sendJsonMessage } = useWebSocketHook();
+  const { sendJsonMessage } = useSocket();
 
   function handleRoomChange(newRoom) {
     if (newRoom === currentRoom) return;

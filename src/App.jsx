@@ -6,7 +6,7 @@ import {
   RightSideWrapper,
 } from "./App.styled.jsx";
 import { useEffect, useState } from "react";
-import { useWebSocketHook } from "./hooks/useWebSocketHook.jsx";
+import { useSocket } from "./hooks/useSocket.jsx";
 import Login from "./components/Login/Login.jsx";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
@@ -15,7 +15,7 @@ import ChatLayout from "./components/Chat/ChatLayout.jsx";
 import CanvasLayout from "./components/Canvas/CanvasLayout.jsx";
 
 export default function App() {
-  const { lastJsonMessage } = useWebSocketHook();
+  const { lastJsonMessage } = useSocket();
 
   const [username, setUsername] = useState("");
   const [userId, setUserId] = useState("");

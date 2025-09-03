@@ -1,7 +1,7 @@
 import { RoomInput } from "./Login.styled";
 import { LoginButton, LoginWrapper, UsernameInput } from "./Login.styled";
 import { trimString } from "../../utils/helpers/trimString";
-import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useSocket } from "../../hooks/useSocket";
 
 export default function Login({
   usernameInput,
@@ -9,7 +9,7 @@ export default function Login({
   currentRoom,
   setCurrentRoom,
 }) {
-  const { sendJsonMessage } = useWebSocketHook();
+  const { sendJsonMessage } = useSocket();
 
   function handleUsernameInputChange(event) {
     setUsernameInput(event.target.value);

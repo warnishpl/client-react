@@ -1,6 +1,6 @@
 import { ReadyState } from "react-use-websocket";
 import { LogoutButton, TopBarContainer } from "./TopBar.styled";
-import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useSocket } from "../../hooks/useSocket";
 
 export default function TopBar({
   setUsername,
@@ -8,7 +8,7 @@ export default function TopBar({
   currentRoom,
   setCurrentRoom,
 }) {
-  const { sendJsonMessage, readyState } = useWebSocketHook();
+  const { sendJsonMessage, readyState } = useSocket();
 
   function handleClick() {
     sendJsonMessage({

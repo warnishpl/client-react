@@ -1,11 +1,11 @@
 import { useCanvas } from "../../hooks/useCanvas";
-import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useSocket } from "../../hooks/useSocket";
 import CanvasBoard from "./CanvasBoard/CanvasBoard";
 import { CanvasAreaContainer } from "./CanvasLayout.styled";
 import Toolbar from "./Toolbar/Toolbar";
 
 export default function CanvasLayout({ currentRoom }) {
-  const ws = useWebSocketHook("ws://localhost:8080");
+  const ws = useSocket("ws://localhost:8080");
 
   const {
     canvasRef,

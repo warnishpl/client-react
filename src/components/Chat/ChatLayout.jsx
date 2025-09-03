@@ -3,17 +3,13 @@ import NewMessageArea from "./NewMessageArea/NewMessageArea";
 import SystemMessage from "./SystemMessage/SystemMessage";
 import { MessagesList, ChatWrapper } from "./ChatLayout.styled";
 import { useEffect, useRef } from "react";
-import { useWebSocketHook } from "../../hooks/useWebSocketHook";
+import { useSocket } from "../../hooks/useSocket";
 import { useChat } from "../../hooks/useChat";
 
 export default function ChatLayout({ userId, currentRoom }) {
   const messagesEndRef = useRef(null);
-  const ws = useWebSocketHook();
-  const { history, sendChatMessage } = useChat(
-    ws,
-    userId,
-    currentRoom
-  );
+  const ws = useSocket();
+  const { history, sendChatMessage } = useChat(ws, userId, currentRoom);
 
   useEffect(() => {
     if (messagesEndRef.current) {

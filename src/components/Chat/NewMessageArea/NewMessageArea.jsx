@@ -4,7 +4,7 @@ import {
   NewMessageInput,
   SendButton,
 } from "./NewMessageArea.styled.jsx";
-import { useWebSocketHook } from "../../../hooks/useWebSocketHook.jsx";
+import { useSocket } from "../../../hooks/useSocket.jsx";
 import { useRef } from "react";
 
 export default function NewMessageArea({ sendChatMessage }) {
