@@ -11,8 +11,8 @@ import Login from "./components/Login/Login.jsx";
 import TopBar from "./components/TopBar/TopBar.jsx";
 import UsersList from "./components/UsersList/UsersList.jsx";
 import RoomsList from "./components/RoomsList/RoomsList.jsx";
-import CanvasArea from "./components/CanvasArea/CanvasArea.jsx";
-import MessagesArea from "./components/MessagesArea/MessagesArea.jsx";
+import MessagesArea from "./components/Chat/MessagesArea/MessagesArea.jsx";
+import CanvasBoard from "./components/Canvas/CanvasBoard/CanvasBoard.jsx";
 
 export default function App() {
   const { lastJsonMessage } = useWebSocketHook();
@@ -25,7 +25,6 @@ export default function App() {
   const [error, setError] = useState(null);
   const [currentRoom, setCurrentRoom] = useState("");
   const [roomsList, setRoomsList] = useState([]);
-  const [drawEvents, setDrawEvents] = useState([]);
 
   useEffect(() => {
     if (!lastJsonMessage) return;
@@ -61,9 +60,6 @@ export default function App() {
             type: "user-message",
           },
         ]);
-        break;
-      case "draw":
-          setDrawEvents((prev) => [...prev, payload]);
         break;
       case "system":
         setHistory((prevHistory) => [
@@ -110,10 +106,8 @@ export default function App() {
               />
             </LeftSideWrapper>
             <RightSideWrapper>
-              <CanvasArea
+              <CanvasBoard
                 currentRoom={currentRoom}
-                drawEvents={drawEvents}
-                setDrawEvents={setDrawEvents}
               />
               <MessagesArea history={history} />
             </RightSideWrapper>

@@ -4,17 +4,17 @@ import {
   LineWidthButton,
   Wrapper,
   ClearCanvasButton,
-} from "./CanvasPalette.styled";
+} from "./Toolbar.styled";
 
-export default function CanvasPalette({
+export default function Toolbar({
   color,
   setColor,
   lineWidth,
   setLineWidth,
-  colors,
-  lineWidths,
-  clearCanvas,
+  handleClearCanvas,
 }) {
+  const colors = ["#000", "#f00", "#0f0", "#00f", "#ff0"];
+  const lineWidths = [2, 5, 10];
   return (
     <CanvasPaletteContainer>
       <Wrapper>
@@ -42,7 +42,7 @@ export default function CanvasPalette({
         ))}
       </Wrapper>
 
-      <ClearCanvasButton onClick={clearCanvas}>Clear</ClearCanvasButton>
+      <ClearCanvasButton onClick={handleClearCanvas}>Clear</ClearCanvasButton>
     </CanvasPaletteContainer>
   );
 }

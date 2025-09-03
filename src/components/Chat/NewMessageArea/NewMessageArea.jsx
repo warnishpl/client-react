@@ -3,8 +3,8 @@ import {
   NewMessageAreaContainer,
   NewMessageInput,
   SendButton,
-} from "./NewMessageArea.styled";
-import { useWebSocketHook } from "./../../hooks/useWebSocketHook.jsx";
+} from "./NewMessageArea.styled.jsx";
+import { useWebSocketHook } from "../../../hooks/useWebSocketHook.jsx";
 import { useRef } from "react";
 
 export default function NewMessageArea() {
