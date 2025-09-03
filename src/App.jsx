@@ -3,23 +3,14 @@ import { useEffect, useState } from "react";
 
 import { useSocket } from "./hooks/useSocket.js";
 
-import Login from "./components/Login/Login.jsx";
-import TopBar from "./components/TopBar/TopBar.jsx";
-import UsersList from "./components/UsersList/UsersList.jsx";
-import RoomsList from "./components/RoomsList/RoomsList.jsx";
-import ChatLayout from "./components/Chat/ChatLayout.jsx";
-import CanvasLayout from "./components/Canvas/CanvasLayout.jsx";
+import UnloggedLayout from "./layouts/UnloggedLayout/UnloggedLayout.jsx";
+import LoggedLayout from "./layouts/LoggedLayout/LoggedLayout.jsx";
 
-import {
-  ContentWrapper,
-  LeftSideWrapper,
-  MainWrapper,
-  RightSideWrapper,
-} from "./App.styled.js";
+import { MainWrapper } from "./App.styled.js";
 
 export default function App() {
   const { lastJsonMessage } = useSocket();
-
+  
   const [username, setUsername] = useState("");
   const [userId, setUserId] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
@@ -56,13 +47,14 @@ export default function App() {
       default:
         break;
     }
-  }, [lastJsonMessage, userId]);
+  }, [lastJsonMessage]);
+
 
   return (
     <MainWrapper>
       {!username ? (
         <>
-          <Login
+          <UnloggedLayout
             usernameInput={usernameInput}
             setUsernameInput={setUsernameInput}
             currentRoom={currentRoom}
@@ -71,29 +63,15 @@ export default function App() {
           {error}
         </>
       ) : (
-        <>
-          <TopBar
-            setUsername={setUsername}
-            username={username}
-            currentRoom={currentRoom}
-            setCurrentRoom={setCurrentRoom}
-          />
-          <ContentWrapper>
-            <LeftSideWrapper>
-              <UsersList users={users} username={username} />
-              <RoomsList
-                currentRoom={currentRoom}
-                setCurrentRoom={setCurrentRoom}
-                username={username}
-                rooms={roomsList}
-              />
-            </LeftSideWrapper>
-            <RightSideWrapper>
-              <CanvasLayout currentRoom={currentRoom} />
-              <ChatLayout userId={userId} currentRoom={currentRoom} />
-            </RightSideWrapper>
-          </ContentWrapper>
-        </>
+        <LoggedLayout
+          currentRoom={currentRoom}
+          setCurrentRoom={setCurrentRoom}
+          username={username}
+          setUsername={setUsername}
+          users={users}
+          roomsList={roomsList}
+          userId={userId}
+        />
       )}
     </MainWrapper>
   );

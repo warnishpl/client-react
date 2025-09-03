@@ -7,9 +7,9 @@ import {
   LoginWrapper,
   UsernameInput,
   RoomInput,
-} from "./Login.styled.js";
+} from "./UnloggedLayout.styled.js";
 
-export default function Login({
+export default function UnloggedLayout({
   usernameInput,
   setUsernameInput,
   currentRoom,
