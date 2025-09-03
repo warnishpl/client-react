@@ -23,15 +23,11 @@ export default function CanvasLayout() {
     handleMouseLeave,
     handleClearCanvas,
   } = useCanvas(ws, currentRoom);
-  const width = 800;
-  const height = 600;
 
   return (
     <CanvasAreaContainer>
       <CanvasBoard
         ref={canvasRef}
-        width={width}
-        height={height}
         handleMouseDown={handleMouseDown}
         handleMouseMove={handleMouseMove}
         handleMouseUp={handleMouseUp}
