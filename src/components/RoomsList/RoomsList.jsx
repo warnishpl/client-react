@@ -1,3 +1,4 @@
+import { useLobbyContext } from "../../context/LobbyContext.jsx";
 import { useSocket } from "../../hooks/useSocket.js";
 
 import {
@@ -7,13 +8,9 @@ import {
   RoomsListWrapper,
 } from "./RoomsList.styled.js";
 
-export default function RoomsList({
-  rooms,
-  currentRoom,
-  setCurrentRoom,
-  username,
-}) {
+export default function RoomsList() {
   const { sendJsonMessage } = useSocket();
+  const { currentRoom, setCurrentRoom, username, rooms } = useLobbyContext();
 
   function handleRoomChange(newRoom) {
     if (newRoom === currentRoom) return;

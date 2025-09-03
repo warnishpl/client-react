@@ -10,36 +10,18 @@ import {
   RightSideWrapper,
 } from "./LoggedLayout.styled.js";
 
-export default function LoggedLayout({
-  currentRoom,
-  setCurrentRoom,
-  username,
-  setUsername,
-  users,
-  roomsList,
-  userId,
-}) {
+export default function LoggedLayout() {
   return (
     <>
-      <TopBar
-        setUsername={setUsername}
-        username={username}
-        currentRoom={currentRoom}
-        setCurrentRoom={setCurrentRoom}
-      />
+      <TopBar />
       <ContentWrapper>
         <LeftSideWrapper>
-          <UsersList users={users} username={username} />
-          <RoomsList
-            currentRoom={currentRoom}
-            setCurrentRoom={setCurrentRoom}
-            username={username}
-            rooms={roomsList}
-          />
+          <UsersList />
+          <RoomsList />
         </LeftSideWrapper>
         <RightSideWrapper>
-          <CanvasLayout currentRoom={currentRoom} />
-          <ChatLayout userId={userId} currentRoom={currentRoom} />
+          <CanvasLayout />
+          <ChatLayout />
         </RightSideWrapper>
       </ContentWrapper>
     </>

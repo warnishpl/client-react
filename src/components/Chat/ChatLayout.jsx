@@ -8,10 +8,12 @@ import NewMessageArea from "./NewMessageArea/NewMessageArea.jsx";
 import SystemMessage from "./SystemMessage/SystemMessage.jsx";
 
 import { MessagesList, ChatWrapper } from "./ChatLayout.styled.js";
+import { useLobbyContext } from "../../context/LobbyContext.jsx";
 
-export default function ChatLayout({ userId, currentRoom }) {
+export default function ChatLayout() {
   const messagesEndRef = useRef(null);
   const ws = useSocket();
+  const { currentRoom, userId } = useLobbyContext();
   const { history, sendChatMessage } = useChat(ws, userId, currentRoom);
 
   useEffect(() => {

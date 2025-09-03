@@ -5,9 +5,11 @@ import CanvasBoard from "./CanvasBoard/CanvasBoard.jsx";
 import Toolbar from "./Toolbar/Toolbar.jsx";
 
 import { CanvasAreaContainer } from "./CanvasLayout.styled.js";
+import { useLobbyContext } from "../../context/LobbyContext.jsx";
 
-export default function CanvasLayout({ currentRoom }) {
+export default function CanvasLayout() {
   const ws = useSocket("ws://localhost:8080");
+  const { currentRoom } = useLobbyContext();
 
   const {
     canvasRef,
